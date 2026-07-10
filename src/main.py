@@ -1,31 +1,21 @@
 from collectors.github_collector import GitHubCollector
-from collectors.arxiv_collector import ArxivCollector
-from collectors.huggingface_collector import HuggingFaceCollector
-from collectors.rss_collector import RSSCollector
-
 from filtering.filtering_engine import FilteringEngine
+from ranking.ranking_engine import RankingEngine
 
-collectors = [
+collector = GitHubCollector()
 
-    GitHubCollector(),
-    ArxivCollector(),
-    HuggingFaceCollector(),
-    RSSCollector()
+news = collector.collect()
 
-]
+filtered = FilteringEngine().filter(news)
 
-news = []
-
-for collector in collectors:
-
-    news.extend(
-        collector.collect()
-    )
+ranked = RankingEngine().rank(filtered)
 
 print(f"Collected: {len(news)}")
+print(f"Filtered: {len(filtered)}")
+print(f"Ranked: {len(ranked)}")
 
-engine = FilteringEngine()
+print()
 
-filtered = engine.filter(news)
+for item in ranked[:10]:
 
-print(f"After Filtering: {len(filtered)}")
+    print(item.title)
