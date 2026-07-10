@@ -1,0 +1,27 @@
+github:
+
+  queries:
+
+    - "llm"
+
+    - "ai-agent"
+
+    - "multimodal"
+
+    - "transformer"
+
+    - "diffusion"
+
+    - "inference"
+
+    - "benchmark"
+
+    - "huggingface"
+
+    - "vision-language"
+
+    - "reasoning"
+
+    - "open-source ai"
+
+  per_query: 5

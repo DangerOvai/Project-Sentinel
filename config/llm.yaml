@@ -1,0 +1,9 @@
+llm:
+
+  provider: openrouter
+
+  model: openai/gpt-4.1-mini
+
+  temperature: 0.2
+
+  max_tokens: 250

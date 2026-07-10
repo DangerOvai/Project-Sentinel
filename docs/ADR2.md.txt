@@ -1,0 +1,231 @@
+# ADR-002: Standardized Information Contract
+
+**Status:** Accepted
+
+**Version:** v0.3.2
+
+**Date:** 2026-07-04
+
+---
+
+# Context
+
+Project Sentinel collects information from multiple independent sources, including APIs, RSS feeds, repositories, research papers, newsletters, forums, and blogs.
+
+Each source exposes its information in a completely different format.
+
+Examples:
+
+- GitHub returns JSON.
+- Reddit returns JSON with a different structure.
+- arXiv exposes XML/RSS.
+- HuggingFace exposes repository metadata.
+- Newsletters expose HTML.
+- Future integrations may expose CSV, Markdown, or custom APIs.
+
+If every component inside Project Sentinel had to understand every source format, the entire pipeline would become tightly coupled and increasingly difficult to maintain.
+
+This would violate one of Project Sentinel's core design principles:
+
+> Every component should have a single responsibility.
+
+---
+
+# Problem
+
+Without a standardized information contract:
+
+- Every pipeline component would need custom parsing logic.
+- Cluster Engine would need to understand GitHub, Reddit, arXiv, Substack, and every future source individually.
+- Priority Engine would need custom logic for every collector.
+- Adding a new source would require modifications across multiple components.
+- Testing would become significantly more difficult.
+- The system would become fragile as the number of collectors increases.
+
+This architecture does not scale.
+
+---
+
+# Decision
+
+Every collector inside Project Sentinel must convert its raw data into a single standardized object before returning it to the pipeline.
+
+No collector is allowed to return:
+
+- Raw JSON
+- HTML
+- XML
+- RSS
+- Markdown
+- API-specific structures
+
+Instead, every collector returns a list of Sentinel News Objects.
+
+Conceptually:
+
+Collector
+
+↓
+
+Sentinel News Object
+
+↓
+
+Dataset Builder
+
+↓
+
+Cluster Engine
+
+↓
+
+Priority Engine
+
+↓
+
+Intelligence Engine
+
+↓
+
+Report Generator
+
+Every downstream component communicates only through this standardized contract.
+
+---
+
+# Initial Sentinel News Object Fields
+
+Each object contains:
+
+- id
+- title
+- summary
+- source
+- source_type
+- url
+- published_date
+- author
+- category
+- keywords
+- raw_content
+- relevance_score
+- cluster_id
+- confidence
+- language
+
+These fields represent factual information only.
+
+They do not contain opinions or analytical output.
+
+---
+
+# Design Principles
+
+## 1. Separation of Concerns
+
+Collectors collect.
+
+Collectors do not analyze.
+
+Collectors do not prioritize.
+
+Collectors do not summarize with AI.
+
+Collectors only normalize information.
+
+---
+
+## 2. Single Source of Truth
+
+Once information becomes a Sentinel News Object, every other component trusts that structure.
+
+No component should care whether the original source was:
+
+- Reddit
+- GitHub
+- arXiv
+- RSS
+- API
+- Blog
+
+Every component receives identical objects.
+
+---
+
+## 3. Extensibility
+
+Adding a new collector should require changes only inside the collector itself.
+
+No downstream component should require modification.
+
+This significantly reduces maintenance cost as the system grows.
+
+---
+
+## 4. Loose Coupling
+
+Collectors and pipeline components remain independent.
+
+Changing one collector does not affect:
+
+- Cluster Engine
+- Priority Engine
+- Intelligence Engine
+- Report Generator
+
+---
+
+# Consequences
+
+## Positive
+
+- Consistent internal data representation.
+- Easier debugging.
+- Easier testing.
+- Easier maintenance.
+- Easier addition of future collectors.
+- Cleaner pipeline architecture.
+- Strong separation between collection and analysis.
+
+## Negative
+
+- Every collector requires an additional normalization step.
+- Small increase in implementation effort.
+
+This additional effort is considered worthwhile because it greatly improves long-term maintainability.
+
+---
+
+# Alternatives Considered
+
+## Option 1
+
+Allow every collector to return its native API response.
+
+Rejected.
+
+Reason:
+This tightly couples the entire pipeline to every individual data source.
+
+---
+
+## Option 2
+
+Normalize data inside the Dataset Builder.
+
+Rejected.
+
+Reason:
+Normalization is the responsibility of the collector, not the pipeline.
+
+Keeping this responsibility inside the collector preserves clean architecture.
+
+---
+
+# Final Decision
+
+Project Sentinel adopts a standardized internal information contract.
+
+Every collector must return only Sentinel News Objects.
+
+No exceptions.

@@ -1,0 +1,10 @@
+arxiv:
+
+  queries:
+    - cat:cs.AI
+    - cat:cs.CL
+    - cat:cs.LG
+    - cat:cs.CV
+    - cat:cs.RO
+
+  per_query: 10

@@ -1,0 +1,49 @@
+# Project Sentinel Architecture
+
+## Purpose
+
+This document describes the architecture of Project Sentinel.
+
+The goal of the architecture is to keep every component modular, maintainable, and responsible for exactly one task.
+
+---
+
+## High-Level Workflow
+
+OpenClaw Scheduler
+
+↓
+
+Source Collection
+
+↓
+
+Data Normalization
+
+↓
+
+Duplicate Filtering
+
+↓
+
+Priority Ranking
+
+↓
+
+Gemma Intelligence
+
+↓
+
+Report Generation
+
+↓
+
+Daily AI Briefing
+
+---
+
+## Design Principle
+
+Every layer has one responsibility.
+
+A layer should never perform the responsibilities of another layer.
