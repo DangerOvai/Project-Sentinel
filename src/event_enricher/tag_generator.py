@@ -16,7 +16,7 @@ class TagGenerator:
 
             text += article.title + " "
 
-            text += article.summary + " "
+            text += article.content + " "
 
         keywords = self.extractor.extract(text)
 

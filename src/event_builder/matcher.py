@@ -10,9 +10,9 @@ class CandidateMatcher:
 
     def similarity(self, first: SentinelNews, second: SentinelNews) -> int:
 
-        first_text = f"{first.title} {first.summary}"
+        first_text = f"{first.title} {first.content}"
 
-        second_text = f"{second.title} {second.summary}"
+        second_text = f"{second.title} {second.content}"
 
         first_keywords = self.extractor.extract(first_text)
 

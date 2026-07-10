@@ -13,7 +13,7 @@ class SummaryGenerator:
 
         for article in event.evidence:
             evidence += f"Title: {article.title}\n"
-            evidence += f"Summary: {article.summary}\n\n"
+            evidence += f"Summary: {article.content}\n\n"
 
         prompt = f"""
 You are an AI Intelligence Analyst.

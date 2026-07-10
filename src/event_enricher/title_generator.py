@@ -19,7 +19,7 @@ class TitleGenerator:
 
             evidence += f"Title: {article.title}\n"
 
-            evidence += f"Summary: {article.summary}\n\n"
+            evidence += f"Summary: {article.content}\n\n"
 
         template = PromptLoader.load("title_prompt.txt")
         

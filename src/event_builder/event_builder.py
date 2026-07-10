@@ -12,7 +12,7 @@ class EventBuilder:
 
     def build(self, news_items: List[SentinelNews]) -> List[IntelligenceEvent]:
 
-        SIMILARITY_THRESHOLD = 5
+        SIMILARITY_THRESHOLD = 3
 
         events = []
 
