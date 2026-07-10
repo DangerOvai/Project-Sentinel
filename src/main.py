@@ -8,6 +8,8 @@ from event_builder.event_builder import EventBuilder
 
 from event_enricher.event_enricher import EventEnricher
 
+from reporting.markdown_generator import MarkdownGenerator
+
 
 collector = GitHubCollector()
 
@@ -35,68 +37,24 @@ print(f"Events: {len(events)}")
 
 enricher = EventEnricher()
 
+events = [
+    enricher.enrich(event)
+    for event in events
+]
+
 print()
 
-for index, event in enumerate(events[:5], start=1):
+generator = MarkdownGenerator()
 
-    enricher.enrich(event)
+generator.generate(
+    events=events,
+    collected=len(news),
+    filtered=len(filtered),
+    ranked=len(ranked),
+)
 
-    print("=" * 80)
+print()
 
-    print(f"EVENT {index}")
+print("Report generated successfully.")
 
-    print("=" * 80)
-
-    print()
-
-    print("TITLE")
-
-    print(event.title)
-
-    print()
-
-    print("SUMMARY")
-
-    print(event.summary)
-
-    print()
-
-    print("SIGNIFICANCE")
-
-    print(event.significance)
-
-    print()
-
-    print("COMPARISON")
-
-    print(event.comparison)
-
-    print()
-
-    print("WHY IT MATTERS")
-
-    print(event.why_it_matters)
-
-    print()
-
-    print("TAGS")
-
-    print(", ".join(event.tags))
-
-    print()
-
-    print("EVIDENCE")
-
-    for article in event.evidence:
-
-        print(f"- {article.title}")
-
-    print()
-
-if event.comparison:
-
-    print("COMPARISON")
-
-    print(event.comparison)
-
-    print()
+print("Location: reports/daily_summary.md")

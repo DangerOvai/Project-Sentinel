@@ -1,42 +1,31 @@
-from models import IntelligenceEvent
-
-from .title_generator import TitleGenerator
-from .summary_generator import SummaryGenerator
-from .tag_generator import TagGenerator
-
-from intelligence.significance_analyzer import SignificanceAnalyzer
-from intelligence.comparison_engine import ComparisonEngine
-from intelligence.why_it_matters import WhyItMatters
+from intelligence.intelligence_generator import IntelligenceGenerator
+from intelligence.intelligence_parser import IntelligenceParser
 
 
 class EventEnricher:
 
     def __init__(self):
 
-        self.title_generator = TitleGenerator()
+        self.generator = IntelligenceGenerator()
 
-        self.summary_generator = SummaryGenerator()
+        self.parser = IntelligenceParser()
 
-        self.tag_generator = TagGenerator()
+    def enrich(self, event):
 
-        self.significance_analyzer = SignificanceAnalyzer()
+        response = self.generator.generate(event)
 
-        self.comparison_engine = ComparisonEngine()
+        data = self.parser.parse(response)
 
-        self.why_it_matters = WhyItMatters()
+        event.title = data["title"]
 
-    def enrich(self, event: IntelligenceEvent):
+        event.summary = data["summary"]
 
-        event.title = self.title_generator.generate(event)
+        event.significance = data["significance"]
 
-        event.summary = self.summary_generator.generate(event)
+        event.comparison = data["comparison"]
 
-        event.tags = self.tag_generator.generate(event)
+        event.why_it_matters = data["why_it_matters"]
 
-        event.significance = self.significance_analyzer.analyze(event)
-
-        event.comparison = self.comparison_engine.compare(event)
-
-        event.why_it_matters = self.why_it_matters.explain(event)
+        event.tags = data["tags"]
 
         return event
