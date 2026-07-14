@@ -1,0 +1,4 @@
+whatsapp:
+  phone_number_id: "YOUR_PHONE_NUMBER_ID"
+  business_account_id: "YOUR_BUSINESS_ACCOUNT_ID"
+  recipient: "YOUR_RECIPIENT_PHONE_NUMBER"

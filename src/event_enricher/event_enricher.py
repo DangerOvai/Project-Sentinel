@@ -13,6 +13,9 @@ class EventEnricher:
     def enrich(self, event):
 
         response = self.generator.generate(event)
+        print("\n===== RAW LLM RESPONSE =====")
+        print(response)
+        print("============================\n")
 
         data = self.parser.parse(response)
 

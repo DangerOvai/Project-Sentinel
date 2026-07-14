@@ -1,13 +1,13 @@
 from pathlib import Path
 
-from llm.client import LLMClient
+from providers.provider_router import ProviderRouter
 
 
 class IntelligenceGenerator:
 
     def __init__(self):
 
-        self.client = LLMClient()
+        self.client = ProviderRouter()
 
     def generate(self, event):
 

@@ -10,6 +10,10 @@ from event_enricher.event_enricher import EventEnricher
 
 from reporting.markdown_generator import MarkdownGenerator
 
+from delivery.whatsapp_sender import WhatsAppSender
+
+from delivery.telegram_sender import TelegramSender
+
 
 collector = GitHubCollector()
 
@@ -58,3 +62,19 @@ print()
 print("Report generated successfully.")
 
 print("Location: reports/daily_summary.md")
+
+print()
+
+print("Sending WhatsApp report...")
+
+WhatsAppSender().send()
+
+print()
+
+print("Sending Telegram report...")
+
+TelegramSender().send()
+
+print()
+
+print("Project Sentinel pipeline completed successfully.")
